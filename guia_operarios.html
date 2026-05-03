@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía Operarios — Not Just Things</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #f5f6fa; color: #2d3436; }
+  header { background: #0984e3; color: white; padding: 32px 40px; }
+  header h1 { font-size: 26px; font-weight: 700; }
+  header p { font-size: 14px; color: #d6eaff; margin-top: 6px; }
+  .badge { display: inline-block; background: white; color: #0984e3; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-left: 10px; vertical-align: middle; }
+  main { max-width: 900px; margin: 40px auto; padding: 0 20px 60px; }
+
+  /* Tarjetas de etapa */
+  .stage { border-radius: 12px; margin-bottom: 28px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .stage-header { padding: 22px 28px; color: white; display: flex; align-items: center; gap: 16px; }
+  .stage-header.picking { background: #6c5ce7; }
+  .stage-header.packing { background: #00b894; }
+  .stage-header.despacho { background: #e17055; }
+  .stage-header.recepcion { background: #fdcb6e; }
+  .stage-header.recepcion h2 { color: #2d3436; }
+  .stage-header.recepcion p { color: #636e72; }
+  .stage-icon { font-size: 36px; }
+  .stage-title h2 { font-size: 20px; font-weight: 700; }
+  .stage-title p { font-size: 13px; opacity: 0.85; margin-top: 3px; }
+  .stage-body { background: white; padding: 28px; }
+
+  /* Pasos */
+  .step { display: flex; gap: 16px; margin-bottom: 24px; }
+  .step:last-child { margin-bottom: 0; }
+  .step-num { width: 36px; height: 36px; min-width: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; color: white; }
+  .step-num.purple { background: #6c5ce7; }
+  .step-num.green { background: #00b894; }
+  .step-num.orange { background: #e17055; }
+  .step-num.yellow { background: #fdcb6e; color: #2d3436; }
+  .step-content h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .step-content p { font-size: 14px; color: #636e72; line-height: 1.7; }
+  .step-content .highlight { font-size: 14px; background: #f5f6fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 10px 14px; margin-top: 10px; line-height: 1.6; }
+  .step-content .highlight strong { color: #2d3436; }
+
+  /* Tips y advertencias */
+  .tip { background: #e8f5e9; border-left: 4px solid #00b894; padding: 12px 16px; border-radius: 0 8px 8px 0; margin-top: 20px; font-size: 13px; color: #2d6a4f; line-height: 1.6; }
+  .warn { background: #fff3e0; border-left: 4px solid #f39c12; padding: 12px 16px; border-radius: 0 8px 8px 0; margin-top: 16px; font-size: 13px; color: #7d5a00; line-height: 1.6; }
+  .error { background: #fdecea; border-left: 4px solid #e74c3c; padding: 12px 16px; border-radius: 0 8px 8px 0; margin-top: 16px; font-size: 13px; color: #922b21; line-height: 1.6; }
+
+  /* Flujo visual */
+  .flow-bar { display: flex; align-items: stretch; margin-bottom: 32px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .flow-item { flex: 1; padding: 16px 12px; text-align: center; color: white; font-size: 13px; font-weight: 700; }
+  .flow-item.f1 { background: #6c5ce7; }
+  .flow-item.f2 { background: #00b894; }
+  .flow-item.f3 { background: #e17055; }
+  .flow-item span { display: block; font-size: 22px; margin-bottom: 4px; }
+  .flow-item p { font-size: 11px; font-weight: 400; opacity: 0.85; margin-top: 4px; }
+
+  /* Escáner */
+  .scanner-box { background: #2d3436; color: white; border-radius: 10px; padding: 16px 20px; margin-top: 14px; font-size: 13px; line-height: 1.7; }
+  .scanner-box .scan-title { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #b2bec3; margin-bottom: 6px; }
+  .scanner-box code { background: #636e72; padding: 2px 8px; border-radius: 4px; font-family: monospace; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Guía de Operarios <span class="badge">Depósito</span></h1>
+  <p>Not Just Things / Keleb — Picking, Packing y Despacho</p>
+</header>
+
+<main>
+
+  <!-- Flujo general -->
+  <div class="flow-bar">
+    <div class="flow-item f1"><span>📋</span>PICKING<p>Recolectás los productos del depósito</p></div>
+    <div class="flow-item f2"><span>📦</span>PACKING<p>Empaquetás y etiquetás el pedido</p></div>
+    <div class="flow-item f3"><span>🚚</span>DESPACHO<p>Entregás al correo o para retiro</p></div>
+  </div>
+
+  <!-- PICKING -->
+  <div class="stage">
+    <div class="stage-header picking">
+      <span class="stage-icon">📋</span>
+      <div class="stage-title">
+        <h2>Paso 1 — PICKING</h2>
+        <p>Recolectar los productos del pedido en el depósito</p>
+      </div>
+    </div>
+    <div class="stage-body">
+
+      <div class="step">
+        <div class="step-num purple">1</div>
+        <div class="step-content">
+          <h3>Abrí Odoo y entrá a tu orden de picking</h3>
+          <p>Desde el celular o la PC, andá a <strong>Inventario → Operaciones → Transferencias</strong>. Filtrá por tipo <strong>"Picking"</strong> y buscá las que están en estado <strong>"Listo"</strong>.</p>
+          <div class="highlight">
+            Cada orden de picking corresponde a uno o varios pedidos de clientes. El encargado te va a asignar cuál hacer.
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num purple">2</div>
+        <div class="step-content">
+          <h3>Leé la lista de productos</h3>
+          <p>Odoo te muestra qué productos necesitás recolectar, <strong>en qué cantidad</strong> y <strong>en qué ubicación</strong> del depósito encontrarlos (ej: A-03-02 = fila A, columna 3, nivel 2).</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num purple">3</div>
+        <div class="step-content">
+          <h3>Escaneá o confirmá cada producto</h3>
+          <p>Cuando encontrás el producto, escaneá el código de barras con el escáner. Odoo descuenta la unidad automáticamente. Si no tenés escáner, ingresá la cantidad manualmente.</p>
+          <div class="scanner-box">
+            <div class="scan-title">Con escáner de código de barras</div>
+            Apuntá el escáner al código del producto → suena un <strong>beep</strong> → Odoo registra la unidad automáticamente. Si el producto no matchea, el sistema te avisa.
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num purple">4</div>
+        <div class="step-content">
+          <h3>Validá cuando terminaste de recolectar todo</h3>
+          <p>Una vez que tenés todos los productos en la mano, tocá <strong>"Validar"</strong>. Odoo genera automáticamente la orden de <strong>Packing</strong> para el siguiente paso.</p>
+        </div>
+      </div>
+
+      <div class="warn">
+        <strong>¿Falta stock de algún producto?</strong> No validés el picking completo. Avisale al encargado antes. Él decide si esperar reposición o procesar el pedido parcial.
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PACKING -->
+  <div class="stage">
+    <div class="stage-header packing">
+      <span class="stage-icon">📦</span>
+      <div class="stage-title">
+        <h2>Paso 2 — PACKING</h2>
+        <p>Empaquetar y preparar el pedido para envío</p>
+      </div>
+    </div>
+    <div class="stage-body">
+
+      <div class="step">
+        <div class="step-num green">1</div>
+        <div class="step-content">
+          <h3>Abrí la orden de Packing</h3>
+          <p>En <strong>Inventario → Operaciones → Transferencias</strong>, filtrá por tipo <strong>"Packing"</strong>. La orden se generó sola cuando validaste el picking.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num green">2</div>
+        <div class="step-content">
+          <h3>Verificá los productos contra la lista</h3>
+          <p>Antes de empaquetar, confirmá que los productos que llegaron del picking coincidan con lo que dice Odoo. Si falta algo, avisale al encargado.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num green">3</div>
+        <div class="step-content">
+          <h3>Empaquetá el pedido</h3>
+          <p>Usá la caja o bolsa correspondiente. Incluí los productos, el packaging de la marca y cualquier nota de pedido especial que indique el sistema.</p>
+          <div class="highlight">
+            <strong>Pedidos con nota especial:</strong> revisá siempre el campo "Nota interna" en la transferencia. Ahí puede haber instrucciones del cliente (regalo, sin factura, etc.).
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num green">4</div>
+        <div class="step-content">
+          <h3>Validá el packing</h3>
+          <p>Cuando el paquete está listo y cerrado, tocá <strong>"Validar"</strong>. Odoo genera la orden de <strong>Despacho</strong> automáticamente.</p>
+        </div>
+      </div>
+
+      <div class="tip">
+        <strong>Buena práctica:</strong> escribí en el paquete el número de pedido o pegá la etiqueta antes de validar. Así si hay varios paquetes juntos no se mezclan.
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DESPACHO -->
+  <div class="stage">
+    <div class="stage-header despacho">
+      <span class="stage-icon">🚚</span>
+      <div class="stage-title">
+        <h2>Paso 3 — DESPACHO</h2>
+        <p>Entregar el paquete al correo o para retiro en depósito</p>
+      </div>
+    </div>
+    <div class="stage-body">
+
+      <div class="step">
+        <div class="step-num orange">1</div>
+        <div class="step-content">
+          <h3>Abrí la orden de Despacho</h3>
+          <p>En <strong>Inventario → Operaciones → Transferencias</strong>, filtrá por tipo <strong>"Órdenes de entrega"</strong>. Buscá las que están listas.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num orange">2</div>
+        <div class="step-content">
+          <h3>Entregá al correo o preparate para el retiro</h3>
+          <p>Si es envío: entregá el paquete al transportista y anotá el número de seguimiento si te lo dan. Si es retiro en depósito: esperá que el cliente se identifique y entregá el paquete.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num orange">3</div>
+        <div class="step-content">
+          <h3>Validá la entrega en Odoo</h3>
+          <p>Una vez que el paquete salió del depósito, tocá <strong>"Validar"</strong>. Odoo cierra el pedido y actualiza el estado del cliente automáticamente.</p>
+        </div>
+      </div>
+
+      <div class="error">
+        <strong>Importante:</strong> no validés el despacho si el paquete todavía está en el depósito. La validación le indica al sistema (y al cliente) que el pedido fue despachado.
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RECEPCIÓN -->
+  <div class="stage">
+    <div class="stage-header recepcion">
+      <span class="stage-icon">🛬</span>
+      <div class="stage-title">
+        <h2>Recibir mercadería</h2>
+        <p>Cuando llega un proveedor al depósito</p>
+      </div>
+    </div>
+    <div class="stage-body">
+
+      <div class="step">
+        <div class="step-num yellow">1</div>
+        <div class="step-content">
+          <h3>Avisale al encargado que llegó mercadería</h3>
+          <p>El encargado va a abrir la recepción en Odoo. Tu tarea es <strong>contar físicamente</strong> lo que llegó y comunicárselo.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num yellow">2</div>
+        <div class="step-content">
+          <h3>Escaneá los productos al ingresar</h3>
+          <p>Si tenés el escáner, podés escanear cada unidad que entra para que Odoo cuente automáticamente. Así no hay errores de tipeo.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num yellow">3</div>
+        <div class="step-content">
+          <h3>Ubicá la mercadería en la estantería correcta</h3>
+          <p>Una vez validada la recepción, llevá los productos a su ubicación asignada en el depósito. Si no sabés dónde va, preguntale al encargado.</p>
+        </div>
+      </div>
+
+      <div class="tip">
+        <strong>Regla de oro:</strong> si algo no cuadra (producto que no esperaban, cantidad diferente, producto dañado), no recibas nada hasta consultar con el encargado.
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PROBLEMAS COMUNES -->
+  <div class="stage">
+    <div class="stage-header" style="background:#636e72;">
+      <span class="stage-icon">❓</span>
+      <div class="stage-title">
+        <h2>Problemas frecuentes</h2>
+        <p>Qué hacer si algo no sale como esperado</p>
+      </div>
+    </div>
+    <div class="stage-body">
+
+      <div class="step">
+        <div class="step-num" style="background:#636e72;">!</div>
+        <div class="step-content">
+          <h3>El escáner no reconoce el producto</h3>
+          <p>El producto puede no tener código de barras cargado en Odoo. Buscalo manualmente por nombre o SKU y avisale al encargado para que lo agregue al sistema.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num" style="background:#636e72;">!</div>
+        <div class="step-content">
+          <h3>La cantidad disponible no alcanza</h3>
+          <p>No improvises. Avisale al encargado antes de continuar. Puede haber un problema de stock o un error en el sistema.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num" style="background:#636e72;">!</div>
+        <div class="step-content">
+          <h3>Validé por error</h3>
+          <p>Avisale inmediatamente al encargado. En Odoo se puede revertir una transferencia, pero hay que hacerlo cuanto antes.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+</body>
+</html>

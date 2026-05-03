@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía del Encargado de Depósito — Not Just Things</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #f5f6fa; color: #2d3436; }
+  header { background: #2d3436; color: white; padding: 32px 40px; }
+  header h1 { font-size: 26px; font-weight: 700; }
+  header p { font-size: 14px; color: #b2bec3; margin-top: 6px; }
+  .badge { display: inline-block; background: #00b894; color: white; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-left: 10px; vertical-align: middle; }
+  main { max-width: 900px; margin: 40px auto; padding: 0 20px 60px; }
+  .section { background: white; border-radius: 12px; margin-bottom: 28px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .section-header { padding: 20px 28px; border-bottom: 1px solid #f0f0f0; display: flex; align-items: center; gap: 14px; }
+  .section-header .icon { font-size: 28px; }
+  .section-header h2 { font-size: 18px; font-weight: 700; }
+  .section-header p { font-size: 13px; color: #636e72; margin-top: 2px; }
+  .section-body { padding: 24px 28px; }
+  .step { display: flex; gap: 16px; margin-bottom: 20px; }
+  .step:last-child { margin-bottom: 0; }
+  .step-num { width: 32px; height: 32px; min-width: 32px; background: #2d3436; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+  .step-content h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .step-content p { font-size: 14px; color: #636e72; line-height: 1.6; }
+  .step-content .path { font-size: 12px; background: #f0f0f0; padding: 4px 10px; border-radius: 6px; display: inline-block; margin-top: 6px; font-family: monospace; color: #2d3436; }
+  .tip { background: #e8f5e9; border-left: 4px solid #00b894; padding: 12px 16px; border-radius: 0 8px 8px 0; margin-top: 16px; font-size: 13px; color: #2d6a4f; line-height: 1.5; }
+  .warn { background: #fff3e0; border-left: 4px solid #f39c12; padding: 12px 16px; border-radius: 0 8px 8px 0; margin-top: 16px; font-size: 13px; color: #7d5a00; line-height: 1.5; }
+  .flow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+  .flow-box { background: #2d3436; color: white; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; }
+  .flow-box.green { background: #00b894; }
+  .flow-box.gray { background: #b2bec3; color: #2d3436; }
+  .flow-arrow { font-size: 18px; color: #b2bec3; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { background: #f5f6fa; text-align: left; padding: 10px 14px; font-weight: 700; color: #636e72; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+  td { padding: 12px 14px; border-top: 1px solid #f0f0f0; vertical-align: top; }
+  td:first-child { font-weight: 600; }
+  .tag { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+  .tag.verde { background: #d4f5e9; color: #00b894; }
+  .tag.naranja { background: #fff0d4; color: #e67e22; }
+  .tag.gris { background: #f0f0f0; color: #636e72; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Guía del Encargado de Depósito <span class="badge">Odoo</span></h1>
+  <p>Not Just Things / Keleb — Sistema de gestión de inventario</p>
+</header>
+
+<main>
+
+  <!-- SECCIÓN 1: El sistema -->
+  <div class="section">
+    <div class="section-header">
+      <span class="icon">🏭</span>
+      <div>
+        <h2>Cómo funciona el sistema</h2>
+        <p>Resumen del flujo general del depósito</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <p style="font-size:14px; color:#636e72; margin-bottom:20px;">Odoo maneja dos flujos principales: <strong>entrada de mercadería</strong> y <strong>salida de pedidos</strong>. Cada uno tiene pasos definidos que generan órdenes de trabajo para el equipo.</p>
+
+      <p style="font-size:13px; font-weight:700; color:#636e72; margin-bottom:8px; text-transform:uppercase; letter-spacing:0.5px;">ENTRADA (Recepción)</p>
+      <div class="flow">
+        <div class="flow-box">Orden de Compra</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-box">Recepción en Input</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-box green">Stock confirmado</div>
+      </div>
+
+      <p style="font-size:13px; font-weight:700; color:#636e72; margin-bottom:8px; margin-top:20px; text-transform:uppercase; letter-spacing:0.5px;">SALIDA (Pedidos)</p>
+      <div class="flow">
+        <div class="flow-box">Pedido confirmado</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-box">Picking</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-box">Packing</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-box green">Despacho</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 2: Recepciones -->
+  <div class="section">
+    <div class="section-header">
+      <span class="icon">📦</span>
+      <div>
+        <h2>Recibir mercadería</h2>
+        <p>Qué hacer cuando llega un proveedor</p>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Crear o buscar la Orden de Compra</h3>
+          <p>Si la compra fue planificada, ya existe en Odoo. Buscala en <strong>Compras → Órdenes</strong>. Si llegó mercadería sin orden previa, creá una nueva orden desde ese mismo menú antes de recibirla.</p>
+          <span class="path">Compras → Órdenes de compra → Nueva</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Confirmar la recepción en el depósito</h3>
+          <p>Desde la orden de compra, hacé clic en <strong>"Recibir productos"</strong>. Odoo muestra la lista de lo esperado. Escaneá o ingresá las cantidades que realmente llegaron.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Validar el ingreso a stock</h3>
+          <p>Una vez verificadas las cantidades, hacé clic en <strong>"Validar"</strong>. Odoo mueve automáticamente la mercadería de Input a WH1/Stock. El inventario se actualiza al instante.</p>
+        </div>
+      </div>
+
+      <div class="tip">
+        <strong>Si llega menos de lo pedido:</strong> Odoo te pregunta si querés crear un reabastecimiento pendiente por la diferencia, o cerrar la recepción con lo que llegó. Elegí según el caso.
+      </div>
+
+      <div class="warn">
+        <strong>No validar sin contar físicamente.</strong> Una vez validado, el stock queda registrado. Si hay diferencia después, se necesita un ajuste de inventario.
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECCIÓN 3: Ajuste de inventario -->
+  <div class="section">
+    <div class="section-header">
+      <span class="icon">🔧</span>
+      <div>
+        <h2>Ajuste de inventario</h2>
+        <p>Cuando el stock en Odoo no coincide con lo físico</p>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Ir a Inventario físico</h3>
+          <p>Accedé desde <strong>Inventario → Operaciones → Ajuste de inventario</strong>. Aparece la lista de todos los productos con su stock actual en Odoo.</p>
+          <span class="path">Inventario → Operaciones → Ajuste de inventario</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Buscar el producto y corregir</h3>
+          <p>Buscá el producto por nombre o SKU. En la columna <strong>"Cantidad contada"</strong> ingresá la cantidad real que hay en el depósito.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Aplicar el ajuste</h3>
+          <p>Hacé clic en <strong>"Aplicar todo"</strong>. Odoo registra el movimiento y actualiza el stock. Queda un registro de la diferencia en el historial.</p>
+        </div>
+      </div>
+
+      <div class="tip">
+        <strong>Cuándo hacer ajustes:</strong> productos rotos, perdidos, diferencias de conteo físico, o después de un inventario periódico.
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECCIÓN 4: Monitoreo -->
+  <div class="section">
+    <div class="section-header">
+      <span class="icon">📊</span>
+      <div>
+        <h2>Monitorear el depósito</h2>
+        <p>Vistas clave para el día a día</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <table>
+        <thead>
+          <tr>
+            <th>Qué querés ver</th>
+            <th>Dónde encontrarlo</th>
+            <th>Frecuencia</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Stock actual de todos los productos</td>
+            <td>Inventario → Productos → ver columna "A la mano"</td>
+            <td><span class="tag verde">Diario</span></td>
+          </tr>
+          <tr>
+            <td>Pedidos pendientes de preparar</td>
+            <td>Inventario → Operaciones → Transferencias → filtro "Listo"</td>
+            <td><span class="tag verde">Diario</span></td>
+          </tr>
+          <tr>
+            <td>Recepciones pendientes</td>
+            <td>Inventario → Operaciones → Recepciones</td>
+            <td><span class="tag naranja">Cuando llegue mercadería</span></td>
+          </tr>
+          <tr>
+            <td>Productos con stock bajo</td>
+            <td>Inventario → Reportes → Previsión</td>
+            <td><span class="tag naranja">Semanal</span></td>
+          </tr>
+          <tr>
+            <td>Historial de movimientos de un producto</td>
+            <td>Producto → botón "Movimientos"</td>
+            <td><span class="tag gris">A demanda</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 5: Impresión de etiquetas -->
+  <div class="section">
+    <div class="section-header">
+      <span class="icon">🏷️</span>
+      <div>
+        <h2>Imprimir etiquetas de productos</h2>
+        <p>Etiquetas de 50x25mm con código de barras, listas para la impresora TC 200</p>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Ir a la lista de productos</h3>
+          <p>Desde el menú principal, andá a <strong>Inventario → Productos</strong>. Vas a ver la lista completa de variantes.</p>
+          <span class="path">Inventario → Productos</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Seleccionar los productos a etiquetar</h3>
+          <p>Podés seleccionar productos de varias formas:</p>
+          <ul style="margin-top:8px; padding-left:18px; font-size:14px; color:#636e72; line-height:2;">
+            <li>Hacé clic en el checkbox de cada producto individualmente</li>
+            <li>Usá la barra de búsqueda para filtrar por categoría o nombre, y después seleccioná todos</li>
+            <li>Para seleccionar toda la página: tildá el checkbox del encabezado de la tabla</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Imprimir desde Acción</h3>
+          <p>Con los productos seleccionados, hacé clic en el botón <strong>"Acción"</strong> (arriba de la lista) y elegí <strong>"Imprimir etiquetas"</strong> → <strong>"Product Label (PDF)"</strong>.</p>
+          <div class="highlight" style="background:#f5f6fa; border:1px solid #e0e0e0; border-radius:8px; padding:10px 14px; margin-top:10px; font-size:14px; line-height:1.6;">
+            Se descarga automáticamente un PDF con las etiquetas en formato <strong>50x25mm</strong>, listas para imprimir.
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>Imprimir con la TC 200</h3>
+          <p>Abrí el PDF descargado y mandalo a imprimir. Asegurate de que la TC 200 esté configurada con tamaño de papel <strong>50x25mm</strong> como predeterminado en Windows. No cambies el escalado — imprimí al 100%.</p>
+        </div>
+      </div>
+
+      <div class="tip">
+        <strong>Tip:</strong> para etiquetar solo los productos con stock, antes de seleccionar filtrá la lista por <strong>"A la mano > 0"</strong>. Así no imprimís etiquetas de productos que no tenés en el depósito.
+      </div>
+
+      <div class="warn">
+        <strong>Configuración de la TC 200:</strong> la primera vez que uses la impresora, entrá a sus propiedades en Windows → Preferencias de impresión → Tamaño de papel → Nuevo → 50mm ancho x 25mm alto. Guardalo como predeterminado para no tener que configurarlo cada vez.
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECCIÓN 6 (antes 5): Ubicaciones físicas -->
+  <div class="section">
+    <div class="section-header">
+      <span class="icon">📍</span>
+      <div>
+        <h2>Ubicaciones físicas del depósito</h2>
+        <p>Cómo organizar los productos en el espacio</p>
+      </div>
+    </div>
+    <div class="section-body">
+      <p style="font-size:14px; color:#636e72; margin-bottom:16px;">Las estanterías están cargadas en Odoo como <strong>WH1/Stock/A-01-01</strong>, donde A es la fila, el primer número es la columna y el segundo el nivel. Ejemplo: A-03-02 = fila A, columna 3, nivel 2.</p>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Asignar un producto a una ubicación</h3>
+          <p>Al validar una recepción, en la línea del producto podés cambiar la ubicación de destino de "WH1/Stock" a una posición específica (ej: A-03-02). Así Odoo sabe exactamente dónde está.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Ventaja en el picking</h3>
+          <p>Si los productos tienen ubicación asignada, cuando los chicos hacen el picking, Odoo les indica directamente <strong>en qué estantería ir</strong>. Reduce errores y acelera la preparación.</p>
+        </div>
+      </div>
+
+      <div class="tip">
+        <strong>Recomendación:</strong> empezá asignando ubicaciones a los productos de mayor rotación. No es necesario tener todo mapeado desde el día uno.
+      </div>
+    </div>
+  </div>
+
+</main>
+</body>
+</html>

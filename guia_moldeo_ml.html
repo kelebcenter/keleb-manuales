@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía Moldeo Interactive — Mercado Libre + Odoo</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; color: #2d3436; font-size: 15px; }
+
+  header { background: linear-gradient(135deg, #ffe600 0%, #f5c400 100%); color: #333; padding: 36px 48px; }
+  header h1 { font-size: 28px; font-weight: 800; }
+  header p { font-size: 14px; color: #555; margin-top: 6px; }
+  .badge { display: inline-block; background: #333; color: #ffe600; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-left: 10px; vertical-align: middle; }
+  .badge-green { background: #00b894; color: white; }
+  .badge-red { background: #d63031; color: white; }
+
+  /* Nav */
+  .toc { background: white; border-bottom: 1px solid #dfe6e9; padding: 14px 48px; display: flex; gap: 8px; flex-wrap: wrap; position: sticky; top: 0; z-index: 100; }
+  .toc a { font-size: 12px; font-weight: 600; color: #636e72; text-decoration: none; background: #f5f6fa; padding: 5px 12px; border-radius: 20px; transition: all .15s; }
+  .toc a:hover { background: #ffe600; color: #333; }
+
+  main { max-width: 960px; margin: 36px auto; padding: 0 24px 80px; }
+
+  /* Section cards */
+  .section { background: white; border-radius: 14px; margin-bottom: 32px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+  .section-header { padding: 24px 32px; display: flex; align-items: center; gap: 16px; color: white; }
+  .section-header.meli { background: linear-gradient(135deg, #ffe600, #f5c400); color: #333; }
+  .section-header.blue { background: #0984e3; }
+  .section-header.green { background: #00b894; }
+  .section-header.purple { background: #6c5ce7; }
+  .section-header.orange { background: #e17055; }
+  .section-header.teal { background: #00cec9; }
+  .section-header.gray { background: #636e72; }
+  .section-header.dark { background: #2d3436; }
+  .section-icon { font-size: 38px; }
+  .section-title h2 { font-size: 21px; font-weight: 700; }
+  .section-title p { font-size: 13px; opacity: 0.8; margin-top: 3px; }
+  .section-body { padding: 32px; }
+
+  /* Steps */
+  .step { display: flex; gap: 16px; margin-bottom: 22px; }
+  .step:last-of-type { margin-bottom: 0; }
+  .step-num { width: 34px; height: 34px; min-width: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; color: white; }
+  .n-blue { background: #0984e3; } .n-green { background: #00b894; } .n-purple { background: #6c5ce7; }
+  .n-orange { background: #e17055; } .n-teal { background: #00cec9; } .n-gray { background: #636e72; }
+  .step-content h3 { font-size: 15px; font-weight: 700; margin-bottom: 5px; }
+  .step-content p { font-size: 14px; color: #636e72; line-height: 1.7; }
+  .step-content ul { margin: 8px 0 0 0; padding-left: 20px; color: #636e72; font-size: 14px; line-height: 1.8; }
+
+  /* Highlight box */
+  .hl { background: #f5f6fa; border: 1px solid #dfe6e9; border-radius: 8px; padding: 12px 16px; margin-top: 10px; font-size: 13px; line-height: 1.7; color: #2d3436; }
+  .hl code { background: #e0e0e0; padding: 1px 6px; border-radius: 4px; font-family: monospace; font-size: 12px; }
+  .hl strong { color: #2d3436; }
+
+  /* Alerts */
+  .tip { background: #e8f5e9; border-left: 4px solid #00b894; padding: 12px 16px; border-radius: 0 8px 8px 0; margin-top: 16px; font-size: 13px; color: #2d6a4f; line-height: 1.6; }
+  .warn { background: #fff8e1; border-left: 4px solid #f39c12; padding: 12px 16px; border-radius: 0 8px 8px 0; margin-top: 16px; font-size: 13px; color: #7d5a00; line-height: 1.6; }
+  .danger { background: #fdecea; border-left: 4px solid #e74c3c; padding: 12px 16px; border-radius: 0 8px 8px 0; margin-top: 16px; font-size: 13px; color: #922b21; line-height: 1.6; }
+  .info { background: #e3f2fd; border-left: 4px solid #0984e3; padding: 12px 16px; border-radius: 0 8px 8px 0; margin-top: 16px; font-size: 13px; color: #1565c0; line-height: 1.6; }
+
+  /* Config table */
+  .config-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 16px; }
+  .config-table th { background: #f5f6fa; text-align: left; padding: 10px 14px; font-weight: 700; color: #636e72; border-bottom: 2px solid #dfe6e9; }
+  .config-table td { padding: 10px 14px; border-bottom: 1px solid #f0f2f5; vertical-align: top; }
+  .config-table tr:hover td { background: #fafafa; }
+  .status-on { display: inline-block; background: #00b894; color: white; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 12px; }
+  .status-off { display: inline-block; background: #b2bec3; color: white; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 12px; }
+  .status-val { display: inline-block; background: #0984e3; color: white; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 12px; }
+  .rec-on { color: #00b894; font-weight: 700; font-size: 12px; }
+  .rec-off { color: #636e72; font-size: 12px; }
+  .rec-warn { color: #f39c12; font-weight: 700; font-size: 12px; }
+
+  /* Flow */
+  .flow { display: flex; align-items: stretch; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.07); margin-bottom: 28px; }
+  .flow-item { flex: 1; padding: 16px 10px; text-align: center; color: white; font-size: 12px; font-weight: 700; line-height: 1.4; }
+  .flow-item span { display: block; font-size: 22px; margin-bottom: 5px; }
+  .flow-item p { font-size: 11px; font-weight: 400; opacity: 0.85; margin-top: 4px; }
+  .fi1 { background: #ffe600; color: #333; }
+  .fi2 { background: #0984e3; }
+  .fi3 { background: #6c5ce7; }
+  .fi4 { background: #00b894; }
+  .fi5 { background: #e17055; }
+  .flow-arrow { display: flex; align-items: center; padding: 0 8px; background: #f5f6fa; font-size: 18px; color: #b2bec3; }
+
+  /* Nav path */
+  .nav-path { font-size: 13px; color: #636e72; background: #f5f6fa; padding: 8px 14px; border-radius: 6px; margin-top: 10px; display: inline-block; }
+  .nav-path strong { color: #2d3436; }
+
+  /* Two columns */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .col-card { background: #f5f6fa; border-radius: 10px; padding: 16px 18px; }
+  .col-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 8px; color: #2d3436; }
+  .col-card ul { padding-left: 16px; font-size: 13px; color: #636e72; line-height: 1.8; }
+
+  hr.sep { border: none; border-top: 1px solid #f0f2f5; margin: 24px 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Moldeo Interactive — Mercado Libre + Odoo <span class="badge">Guía completa</span></h1>
+  <p>Keleb srl · Cuenta: <strong>1140607859</strong> · Estado: <span class="badge badge-green">CONECTADA</span> · 625 publicaciones activas</p>
+</header>
+
+<nav class="toc">
+  <a href="#estado">Estado actual</a>
+  <a href="#cuenta">Cuenta ML</a>
+  <a href="#publicaciones">Publicaciones</a>
+  <a href="#pedidos">Pedidos</a>
+  <a href="#stock">Stock</a>
+  <a href="#precios">Precios</a>
+  <a href="#preguntas">Preguntas</a>
+  <a href="#envios">Envíos</a>
+  <a href="#facturacion">Facturación</a>
+  <a href="#config">Configuración</a>
+  <a href="#activar">Qué activar</a>
+</nav>
+
+<main>
+
+<!-- ESTADO ACTUAL -->
+<div class="section" id="estado">
+  <div class="section-header meli">
+    <span class="section-icon">📊</span>
+    <div class="section-title">
+      <h2>Estado actual del sistema</h2>
+      <p>Qué está funcionando, qué está apagado y por qué</p>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <p style="font-size:14px;color:#636e72;margin-bottom:20px;">
+      La conexión con Mercado Libre está activa pero la mayoría de las sincronizaciones automáticas están <strong>desactivadas</strong>.
+      El módulo importó las publicaciones (1108 productos vinculados) pero los pedidos, el stock y los precios no se sincronizan en tiempo real.
+    </p>
+
+    <table class="config-table">
+      <thead>
+        <tr>
+          <th>Funcionalidad</th>
+          <th>Estado actual</th>
+          <th>Impacto</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Conexión con ML</strong></td>
+          <td><span class="status-on">ACTIVA</span></td>
+          <td>La API está autorizada y funciona</td>
+        </tr>
+        <tr>
+          <td><strong>1055 publicaciones vinculadas</strong></td>
+          <td><span class="status-on">OK</span></td>
+          <td>Cada producto en Odoo tiene su contraparte en ML</td>
+        </tr>
+        <tr>
+          <td><strong>53 publicaciones cerradas</strong></td>
+          <td><span class="status-off">ML_CLOSED</span></td>
+          <td>Fueron pausadas/cerradas en ML — no se sincronizan</td>
+        </tr>
+        <tr>
+          <td><strong>Importar pedidos automático</strong></td>
+          <td><span class="status-off">APAGADO</span></td>
+          <td>Los pedidos de ML <em>no</em> entran solos a Odoo</td>
+        </tr>
+        <tr>
+          <td><strong>Sincronizar stock hacia ML</strong></td>
+          <td><span class="status-off">APAGADO</span></td>
+          <td>Cambios de stock en Odoo <em>no</em> actualizan ML</td>
+        </tr>
+        <tr>
+          <td><strong>Sincronizar precios hacia ML</strong></td>
+          <td><span class="status-off">APAGADO</span></td>
+          <td>Cambios de precio en Odoo <em>no</em> actualizan ML</td>
+        </tr>
+        <tr>
+          <td><strong>Recibir preguntas de clientes</strong></td>
+          <td><span class="status-on">ACTIVO</span></td>
+          <td>Las preguntas de ML llegan a Odoo automáticamente</td>
+        </tr>
+        <tr>
+          <td><strong>Datos de envío de pedidos</strong></td>
+          <td><span class="status-on">ACTIVO</span></td>
+          <td>Info de tracking se importa cuando hay pedidos</td>
+        </tr>
+        <tr>
+          <td><strong>Importar nuevas publicaciones de ML</strong></td>
+          <td><span class="status-on">ACTIVO</span></td>
+          <td>Si publicás directo en ML, se importa a Odoo</td>
+        </tr>
+        <tr>
+          <td><strong>Lista de precios configurada</strong></td>
+          <td><span class="status-val">MercadoLibre (ARS)</span></td>
+          <td>Usa la lista "MercadoLibre (ARS)" como fuente de precios</td>
+        </tr>
+        <tr>
+          <td><strong>Depósito configurado</strong></td>
+          <td><span class="status-val">Azcuenaga</span></td>
+          <td>El stock que reporta a ML viene de este depósito</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn" style="margin-top:20px;">
+      <strong>En resumen:</strong> el módulo está conectado pero en modo "pasivo". Importó las publicaciones y recibe preguntas, pero no mueve datos automáticamente de ida y vuelta. Para usarlo al máximo hay que activar la sincronización de pedidos y stock.
+    </div>
+
+  </div>
+</div>
+
+
+<!-- CUENTA ML -->
+<div class="section" id="cuenta">
+  <div class="section-header blue">
+    <span class="section-icon">👤</span>
+    <div class="section-title">
+      <h2>Cuenta Mercado Libre</h2>
+      <p>Dónde ver el dashboard de tu cuenta y qué información tiene</p>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="step">
+      <div class="step-num n-blue">1</div>
+      <div class="step-content">
+        <h3>Acceder al dashboard de la cuenta</h3>
+        <p>En Odoo andá a <strong>MercadoLibre → Cuentas</strong> (o <strong>Integraciones → MercadoLibre → Cuentas</strong> según la versión). Vas a ver la cuenta <strong>"Keleb srl"</strong>.</p>
+        <div class="hl">
+          El dashboard muestra un resumen con: ventas totales, ventas entregadas, publicaciones activas/pausadas, pedidos pendientes, y KPIs del período seleccionado.
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num n-blue">2</div>
+      <div class="step-content">
+        <h3>Qué ves en el dashboard de cuenta</h3>
+        <ul>
+          <li><strong>Publicaciones:</strong> total, activas, pausadas, con error, no sincronizadas</li>
+          <li><strong>Pedidos:</strong> total, pagados, entregados, cancelados, devueltos</li>
+          <li><strong>Facturación:</strong> conciliada, no conciliada, no facturada</li>
+          <li><strong>Último pedido:</strong> 14/04/2026 (el de ayer)</li>
+          <li><strong>CRONs activos:</strong> muestra si los jobs automáticos están corriendo</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num n-blue">3</div>
+      <div class="step-content">
+        <h3>Sincronizar datos del vendedor</h3>
+        <p>Desde la cuenta podés hacer clic en <strong>"Sincronizar"</strong> o <strong>"Actualizar"</strong> para refrescar: reputación, transacciones, datos del perfil. Esto llama a la API de ML y trae el estado actualizado.</p>
+        <div class="warn">
+          Los campos del perfil (nickname, email, reputación) están en cero actualmente porque nunca se hizo una sincronización manual. Hacela una vez desde el dashboard de la cuenta.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- PUBLICACIONES -->
+<div class="section" id="publicaciones">
+  <div class="section-header purple">
+    <span class="section-icon">📋</span>
+    <div class="section-title">
+      <h2>Publicaciones</h2>
+      <p>Ver, sincronizar y actualizar tus 1055 publicaciones vinculadas</p>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="step">
+      <div class="step-num n-purple">1</div>
+      <div class="step-content">
+        <h3>Ver todas las publicaciones</h3>
+        <p>Andá a <strong>MercadoLibre → Publicaciones</strong>. Vas a ver la lista de los 1108 bindings. Cada fila es una variante de producto vinculada a un anuncio (MLA) en ML.</p>
+        <div class="hl">
+          <strong>Columnas clave:</strong><br>
+          • <code>meli_id</code> = el ID del anuncio en ML (ej: MLA2698950760)<br>
+          • <code>sku</code> = SKU en Odoo (ej: CA-RO-CA-1363)<br>
+          • <code>meli_status</code> = estado en ML: <code>active</code>, <code>paused</code>, <code>closed</code><br>
+          • <code>meli_price</code> = precio publicado en ML (ARS)<br>
+          • <code>meli_available_quantity</code> = stock que ML muestra al comprador<br>
+          • <code>orphan_reason</code> = <code>ok</code> si está vinculado, <code>ml_closed</code> si fue cerrado
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num n-purple">2</div>
+      <div class="step-content">
+        <h3>Sincronizar una publicación individualmente</h3>
+        <p>Entrá a cualquier publicación → botón <strong>"Sincronizar desde ML"</strong> o <strong>"Actualizar"</strong>. Trae los datos actuales del anuncio en ML: precio, stock disponible, estado, imágenes.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num n-purple">3</div>
+      <div class="step-content">
+        <h3>Actualizar precio o stock en masa</h3>
+        <p>Seleccioná varias publicaciones en la lista → <strong>Acción → "Actualizar stock en ML"</strong> o <strong>"Actualizar precio en ML"</strong>. El módulo llama a la API de ML y modifica los anuncios seleccionados.</p>
+        <div class="hl">
+          <strong>Importante:</strong> esto solo funciona si tenés activado <code>publish_stock</code> o <code>publish_price_list</code>, o si lo hacés manualmente mediante el botón de acción. El automático (por cron) está actualmente apagado.
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num n-purple">4</div>
+      <div class="step-content">
+        <h3>Publicaciones con error o desvinculadas</h3>
+        <p>Filtrá por <strong>orphan_reason = ml_closed</strong> para ver los 53 anuncios cerrados. Podés: republicarlos desde Odoo con "Publicar en ML", o archivarlos en Odoo si ya no los usás.</p>
+        <div class="cols">
+          <div class="col-card">
+            <h4>🟢 orphan_reason = ok</h4>
+            <ul>
+              <li>Vinculado con su producto en Odoo</li>
+              <li>SKU en Odoo coincide con el de ML</li>
+              <li>Se puede sincronizar en ambos sentidos</li>
+            </ul>
+          </div>
+          <div class="col-card">
+            <h4>🔴 orphan_reason = ml_closed</h4>
+            <ul>
+              <li>El anuncio en ML fue cerrado o pausado</li>
+              <li>No se actualiza stock ni precio</li>
+              <li>Se puede republicar o archivar</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num n-purple">5</div>
+      <div class="step-content">
+        <h3>Publicar un producto nuevo en ML desde Odoo</h3>
+        <p>Desde el producto en Odoo → pestaña <strong>"MercadoLibre"</strong> → completá categoría, precio, tipo de publicación → <strong>"Publicar en ML"</strong>. El módulo crea el anuncio en ML directamente.</p>
+        <div class="hl">
+          <strong>Tipo de publicación actual por defecto:</strong> <code>gold_special</code> (Clásico)<br>
+          <strong>Condición:</strong> <code>new</code><br>
+          <strong>Moneda:</strong> <code>ARS</code><br>
+          <strong>Modo:</strong> <code>buy_it_now</code> (precio fijo)
+        </div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <strong>El SKU es la clave:</strong> el módulo vincula cada publicación de ML con el producto de Odoo buscando por el campo <code>default_code</code> (SKU). Si el SKU del anuncio no coincide exactamente con el de Odoo, queda desvinculado. Los 1107 de los 1108 con SKU ya están correctamente linkeados.
+    </div>
+
+  </div>
+</div>
+
+
+<!-- PEDIDOS -->
+<div class="section" id="pedidos">
+  <div class="section-header green">
+    <span class="section-icon">🛒</span>
+    <div class="section-title">
+      <h2>Pedidos de Mercado Libre</h2>
+      <p>Cómo importar ventas, el flujo en Odoo y qué está pasando ahora</p>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="flow">
+      <div class="flow-item fi1"><span>🛒</span>COMPRA EN ML<p>Cliente paga en ML</p></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item fi2"><span>📥</span>IMPORTA A ODOO<p>Cron o manual</p></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item fi3"><span>📋</span>PRESUPUESTO/PEDIDO<p>Sale order en Odoo</p></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item fi4"><span>📦</span>PICKING → ENVÍO<p>Depósito prepara</p></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-item fi5"><span>🧾</span>FACTURA<p>Automático si configurado</p></div>
+    </div>
+
+    <div class="step">
+      <div class="step-num n-green">1</div>
+      <div class="step-content">
+        <h3>Estado actual: los pedidos NO entran automáticamente</h3>
+        <p>El campo <code>mercadolibre_cron_get_orders</code> está en <strong>0</strong>. Esto significa que ningún cron está trayendo los pedidos de ML a Odoo de forma automática. Por eso solo hay 2 registros en <code>mercadolibre.order</code> aunque la cuenta muestra 20 pedidos.</p>
+        <div class="danger">
+          Si estás gestionando pedidos de ML sin importarlos a Odoo, estás haciendo doble trabajo: gestionás en ML y en Odoo por separado. Activar la importación automática unifica todo en un solo sistema.
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num n-green">2</div>
+      <div class="step-content">
+        <h3>Importar pedidos manualmente (ahora mismo)</h3>
+        <p>Andá a <strong>MercadoLibre → Pedidos</strong> (o desde la cuenta ML, botón <strong>"Importar pedidos"</strong>). El módulo consulta la API de ML y trae los pedidos del período configurado.</p>
+        <div class="hl">
+          <strong>Filtro de fecha:</strong> podés indicar desde cuándo importar. La primera vez, ponele 30 o 60 días atrás para traer el historial reciente.<br>
+          <strong>Acción de importación:</strong> actualmente está en <code>quotation_only</code> → crea solo presupuesto (sin confirmar el pedido). Podés cambiarlo a que confirme automáticamente.
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num n-green">3</div>
+      <div class="step-content">
+        <h3>Qué crea el módulo cuando importa un pedido</h3>
+        <ul>
+          <li>Un <strong>presupuesto/pedido de venta</strong> en Odoo con los productos y precios de ML</li>
+          <li>Un <strong>cliente</strong> si no existe (con nombre, DNI/CUIL si está disponible)</li>
+          <li>Los campos ML: ID del pedido, monto pagado, costo de envío, fecha, tracking</li>
+          <li>El <strong>equipo de ventas</strong> asignado: "Ventas Meli"</li>
+          <li>El <strong>vendedor asignado</strong>: Santi</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num n-green">4</div>
+      <div class="step-content">
+        <h3>Confirmación de pedidos: manual vs automático</h3>
+        <p>El <code>mercadolibre_order_confirmation</code> está en <strong>manual</strong>: los pedidos importados entran como presupuestos y hay que confirmarlos a mano.</p>
+        <div class="hl">
+          <strong>Opciones disponibles:</strong><br>
+          • <code>manual</code> → entra como presupuesto, lo confirmás vos (actual)<br>
+          • <code>paid</code> → se confirma solo cuando ML informa que está pagado<br>
+          • <code>all</code> → se confirma apenas entra (incluso sin pago confirmado)
+        </div>
+        <div class="tip" style="margin-top:12px;">
+          <strong>Recomendación:</strong> cambiarlo a <code>paid</code> es lo más seguro — solo crea pedido en Odoo cuando el dinero ya está acreditado en ML. Evita procesar pedidos que después se cancelan.
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num n-green">5</div>
+      <div class="step-content">
+        <h3>El costo de envío en los pedidos</h3>
+        <p>El módulo está configurado para <strong>incluir siempre el costo de envío</strong> en el pedido (<code>including_shipping_cost = always</code>). Lo toma del monto real que pagó ML al transportista (<code>use_payment_shipping_amount = true</code>).</p>
+        <div class="hl">
+          El costo de envío aparece como una línea adicional en el pedido de venta. El partner para el gasto de envío está sin configurar → si querés que genere la factura del envío como gasto, necesitás asignar un partner proveedor de envío.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- STOCK -->
+<div class="section" id="stock">
+  <div class="section-header orange">
+    <span class="section-icon">📦</span>
+    <div class="section-title">
+      <h2>Sincronización de Stock</h2>
+      <p>Cómo Odoo envía stock a ML y por qué está apagado</p>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="step">
+      <div class="step-num n-orange">1</div>
+      <div class="step-content">
+        <h3>Cómo funciona (cuando está activo)</h3>
+        <p>Cuando el cron de stock está encendido, Moldeo Interactive consulta el stock disponible de cada producto vinculado en el depósito configurado (<strong>Azcuenaga</strong>) y lo publica en ML automáticamente cada X minutos.</p>
+        <div class="hl">
+          <strong>Configuración actual de stock:</strong><br>
+          • Depósito: <code>Azcuenaga (WH1)</code><br>
+          • Ubicación de reporte: <code>WH1</code> (la raíz del depósito, ID=4)<br>
+          • Tipo de stock: <code>qty_reserved</code> = stock disponible menos lo reservado<br>
+          <br>
+          ⚠️ <strong>Atención:</strong> la ubicación es <code>WH1</code> (virtual, padre), no <code>WH1/Stock</code> (ID=5). Si el stock real está en WH1/Stock (que es la que cargaste), probablemente calcule bien porque WH1 incluye a sus hijos. Pero conviene cambiarlo a WH1/Stock para ser exacto.
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num n-orange">2</div>
+      <div class="step-content">
+        <h3>Cómo activar la sincronización de stock</h3>
+        <p>Andá a <strong>MercadoLibre → Configuración → Keleb srl</strong> → pestaña <strong>"Stock"</strong> o <strong>"Sincronización"</strong> → activá <strong>"Publicar stock hacia ML"</strong> (<code>publish_stock</code>) y el cron <code>mercadolibre_cron_post_update_stock</code>.</p>
+        <div class="hl">
+          Una vez activo, el módulo actualiza el stock en ML cada vez que:
+          <ul style="margin-top:6px;padding-left:18px;">
+            <li>Validás un picking (venta o recepción)</li>
+            <li>Hacés un ajuste de inventario</li>
+            <li>Corre el cron periódico (cada X minutos según configuración)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num n-orange">3</div>
+      <div class="step-content">
+        <h3>Stock virtual vs stock real</h3>
+        <p>El campo <code>meli_stock_status</code> en cada publicación te dice en qué estado está la sincronización:</p>
+        <ul>
+          <li><code>update</code> → tiene cambios pendientes de enviar a ML</li>
+          <li><code>revision_unmoved</code> → no cambió desde la última sync</li>
+          <li><code>error</code> → falló al actualizar en ML</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num n-orange">4</div>
+      <div class="step-content">
+        <h3>¿ML descuenta stock cuando se vende?</h3>
+        <p>El campo <code>mercadolibre_update_local_stock</code> está en <strong>0</strong>: cuando entra una venta de ML, <em>no</em> descuenta stock en Odoo automáticamente. El descuento ocurre cuando confirmás el pedido y validás el picking desde el depósito.</p>
+        <div class="info">
+          Este comportamiento es correcto: el stock se descuenta cuando el depósito confirma que empaquetó y despachó, no cuando alguien compra en ML. Es el flujo pick → pack → ship.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- PRECIOS -->
+<div class="section" id="precios">
+  <div class="section-header teal">
+    <span class="section-icon">💰</span>
+    <div class="section-title">
+      <h2>Sincronización de Precios</h2>
+      <p>Cómo Odoo envía precios a ML y la lista de precios configurada</p>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="step">
+      <div class="step-num n-teal">1</div>
+      <div class="step-content">
+        <h3>Lista de precios activa para ML</h3>
+        <p>El módulo usa la lista de precios <strong>"MercadoLibre (ARS)"</strong> como fuente. Cuando actualizás un precio en esa lista en Odoo, el módulo puede enviarlo a ML si está habilitado.</p>
+        <div class="nav-path">
+          <strong>Ver lista:</strong> Ventas → Configuración → Listas de precios → MercadoLibre (ARS)
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num n-teal">2</div>
+      <div class="step-content">
+        <h3>Cómo activar sync de precios</h3>
+        <p>En <strong>MercadoLibre → Configuración → Keleb srl</strong> activá <strong>"Publicar lista de precios"</strong> (<code>publish_price_list</code>) y el cron <code>mercadolibre_cron_post_update_price</code>.</p>
+        <div class="warn">
+          <strong>Antes de activar:</strong> verificá que la lista "MercadoLibre (ARS)" esté correctamente configurada con todos los productos. Si un producto no tiene precio en esa lista, puede quedar en $0 en ML.
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num n-teal">3</div>
+      <div class="step-content">
+        <h3>Actualización masiva de precios manual</h3>
+        <p>Sin encender el cron, podés ir a <strong>MercadoLibre → Publicaciones</strong>, seleccionar todas, y ejecutar <strong>Acción → "Actualizar precio en ML"</strong>. El módulo toma el precio de la lista "MercadoLibre (ARS)" y actualiza los anuncios seleccionados.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- PREGUNTAS -->
+<div class="section" id="preguntas">
+  <div class="section-header blue">
+    <span class="section-icon">💬</span>
+    <div class="section-title">
+      <h2>Preguntas de clientes</h2>
+      <p>Las preguntas de ML ya llegan a Odoo — así se gestionan</p>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="step">
+      <div class="step-num n-blue">1</div>
+      <div class="step-content">
+        <h3>El cron de preguntas está activo</h3>
+        <p>El campo <code>mercadolibre_cron_get_questions = 1</code>. Cada X minutos el sistema descarga las preguntas nuevas de ML y las guarda en Odoo como mensajes vinculados a la publicación.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num n-blue">2</div>
+      <div class="step-content">
+        <h3>Dónde ver y responder las preguntas</h3>
+        <p>Las preguntas aparecen en el chatter (mensajes) de la publicación correspondiente en Odoo. También podés ir directamente a <strong>MercadoLibre → Preguntas</strong> si el módulo tiene esa vista.</p>
+        <div class="hl">
+          Si respondés la pregunta desde Odoo, el módulo envía la respuesta a ML automáticamente a través de la API. No hace falta entrar a ML para responder.
+        </div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <strong>Buena práctica:</strong> configurar el cron de preguntas con el tiempo de respuesta que ML espera (menos de 24hs idealmente). El cron actual ya está activo, así que las preguntas deberían estar llegando.
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ENVÍOS -->
+<div class="section" id="envios">
+  <div class="section-header purple">
+    <span class="section-icon">🚚</span>
+    <div class="section-title">
+      <h2>Envíos y etiquetas de despacho</h2>
+      <p>Datos de envío, tracking y cómo imprimir la guía de despacho</p>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="step">
+      <div class="step-num n-purple">1</div>
+      <div class="step-content">
+        <h3>Datos de envío en el pedido</h3>
+        <p>Cuando importás un pedido de ML, el módulo trae toda la info de envío: tracking ID, logística usada (Flex, Mercado Envíos, retiro), costo de envío al comprador, costo neto para el vendedor.</p>
+        <div class="hl">
+          En el sale order encontrás los campos ML en la pestaña <strong>"MercadoLibre"</strong>:<br>
+          • <code>meli_shipping_id</code> → ID del envío en ML<br>
+          • <code>meli_shipment_logistic_type</code> → tipo: <code>fulfillment</code>, <code>me2</code>, <code>self_service</code>, <code>not_specified</code><br>
+          • <code>meli_shipping_amount</code> → lo que cobró ML al comprador por envío<br>
+          • <code>meli_shipping_cost</code> → lo que te cuesta a vos
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num n-purple">2</div>
+      <div class="step-content">
+        <h3>Imprimir la guía de despacho de ML</h3>
+        <p>El campo <code>mercadolibre_shipment_print_guide = 0</code> (desactivado actualmente). Para imprimir la guía PDF de despacho directamente desde Odoo, activarlo en la configuración.</p>
+        <div class="hl">
+          Con el modo <code>pdf</code> configurado, desde el pedido de venta podés ir a <strong>Imprimir → Guía de envío ML</strong>. El módulo llama a la API de ML para obtener el PDF del envío y lo descarga.<br><br>
+          <strong>Funciona para:</strong> Mercado Envíos estándar. <strong>No aplica para:</strong> Flex (el rider ya tiene la info en su app) ni retiros en tienda.
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num n-purple">3</div>
+      <div class="step-content">
+        <h3>Fulfillment de ML (Envíos Full)</h3>
+        <p>Si usás o querés usar <strong>Mercado Envíos Full</strong> (vos mandás el stock a ML y ellos guardan y despachan), el módulo tiene soporte para multiwarehouse y ubicaciones de stock de ML.</p>
+        <div class="hl">
+          El campo <code>multiwarehouse</code> en la cuenta permite definir qué stock va a cada depósito de ML. Actualmente está en 0. Si empezás a usar Full, hay que configurarlo.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- FACTURACIÓN -->
+<div class="section" id="facturacion">
+  <div class="section-header dark">
+    <span class="section-icon">🧾</span>
+    <div class="section-title">
+      <h2>Facturación de pedidos ML</h2>
+      <p>Cómo se generan las facturas, la comisión y la contabilización</p>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="step">
+      <div class="step-num n-gray">1</div>
+      <div class="step-content">
+        <h3>Journal de ventas ML configurado</h3>
+        <p>El módulo está configurado para facturar los pedidos de ML en el journal <strong>"Ventas Electrónicas"</strong> (ID=10). Cuando se genera la factura desde el pedido, ya va al diario correcto para la AFIP.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num n-gray">2</div>
+      <div class="step-content">
+        <h3>Cuándo se genera la factura</h3>
+        <p>El campo <code>mercadolibre_order_confirmation_invoice</code> está en <strong><code>paid_confirm_delivered_invoice</code></strong>. La factura se genera automáticamente cuando el pedido está pagado y entregado.</p>
+        <div class="hl">
+          Flujo automático (una vez que esté todo activado):<br>
+          1. ML informa "pagado" → Odoo confirma el pedido<br>
+          2. El depósito valida el envío → el pedido queda "entregado"<br>
+          3. Odoo genera la factura automáticamente
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num n-gray">3</div>
+      <div class="step-content">
+        <h3>La comisión de ML como gasto</h3>
+        <p>ML cobra una comisión por cada venta. El módulo (<code>meli_oerp_accounting</code>) puede registrar esa comisión como gasto automáticamente contra el proveedor <strong>"MercadoLibre SRL"</strong> (ID=11) en el journal <strong>"MercadoPago"</strong> (ID=19).</p>
+        <div class="hl">
+          El campo <code>mercadolibre_order_add_fea = 0</code>: actualmente <strong>no</strong> está contabilizando las comisiones automáticamente. Para activarlo, hay que encenderlo y configurar la cuenta contable para la comisión.
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num n-gray">4</div>
+      <div class="step-content">
+        <h3>Pagos de ML (acreditación de MercadoPago)</h3>
+        <p>Los pagos se registran en el journal <strong>"MercadoPago"</strong> contra el partner <strong>"MercadoLibre SRL"</strong>. El monto total de la venta queda acreditado en ese journal, y cuando ML te acredita en el banco, hacés la conciliación bancaria normal.</p>
+        <div class="hl">
+          <strong>Flujo contable ML:</strong><br>
+          Venta → Factura (Ventas Electrónicas) → Pago (MercadoPago) → Conciliación bancaria cuando depositás a tu cuenta
+        </div>
+      </div>
+    </div>
+
+    <div class="warn">
+      <strong>Impuesto incluido:</strong> el campo <code>mercadolibre_tax_included = auto</code>. El módulo detecta automáticamente si el precio de ML incluye IVA o no, según el tipo de cliente (B para consumidor final, A para RI).
+    </div>
+
+  </div>
+</div>
+
+
+<!-- CONFIGURACIÓN COMPLETA -->
+<div class="section" id="config">
+  <div class="section-header gray">
+    <span class="section-icon">⚙️</span>
+    <div class="section-title">
+      <h2>Configuración — Todos los campos</h2>
+      <p>Dónde está cada setting y qué hace</p>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="nav-path" style="margin-bottom:20px;">
+      <strong>Ruta:</strong> MercadoLibre → Configuración → Keleb srl (o desde la cuenta: botón "Configuración")
+    </div>
+
+    <table class="config-table">
+      <thead>
+        <tr><th>Campo</th><th>Valor actual</th><th>Descripción</th></tr>
+      </thead>
+      <tbody>
+        <tr><td colspan="3" style="background:#f5f6fa;font-weight:700;font-size:12px;color:#636e72;padding:8px 14px;">IMPORTACIÓN</td></tr>
+        <tr><td><code>import_sales</code></td><td><span class="status-off">OFF</span></td><td>Activar importación de ventas vía cron</td></tr>
+        <tr><td><code>import_payments</code></td><td><span class="status-off">OFF</span></td><td>Importar pagos de ML a Odoo</td></tr>
+        <tr><td><code>import_stock</code></td><td><span class="status-off">OFF</span></td><td>Importar stock desde ML hacia Odoo (no recomendado si Odoo es el maestro)</td></tr>
+        <tr><td><code>import_sales_action</code></td><td><span class="status-val">quotation_only</span></td><td>Qué crear: solo presupuesto / confirmar automáticamente</td></tr>
+        <tr><td><code>mercadolibre_cron_get_orders</code></td><td><span class="status-off">OFF</span></td><td>CRON que descarga los pedidos de ML periódicamente</td></tr>
+        <tr><td><code>mercadolibre_cron_get_new_products</code></td><td><span class="status-on">ON</span></td><td>Importa publicaciones nuevas que hagas directo en ML</td></tr>
+
+        <tr><td colspan="3" style="background:#f5f6fa;font-weight:700;font-size:12px;color:#636e72;padding:8px 14px;">PUBLICACIÓN / EXPORTACIÓN</td></tr>
+        <tr><td><code>publish_stock</code></td><td><span class="status-off">OFF</span></td><td>Enviar cambios de stock de Odoo hacia ML</td></tr>
+        <tr><td><code>publish_price_list</code></td><td><span class="status-off">OFF</span></td><td>Enviar cambios de precio hacia ML</td></tr>
+        <tr><td><code>mercadolibre_cron_post_update_stock</code></td><td><span class="status-off">OFF</span></td><td>CRON que empuja stock a ML</td></tr>
+        <tr><td><code>mercadolibre_cron_post_update_price</code></td><td><span class="status-off">OFF</span></td><td>CRON que empuja precios a ML</td></tr>
+        <tr><td><code>mercadolibre_pricelist</code></td><td><span class="status-val">MercadoLibre (ARS)</span></td><td>Lista de precios fuente para ML</td></tr>
+
+        <tr><td colspan="3" style="background:#f5f6fa;font-weight:700;font-size:12px;color:#636e72;padding:8px 14px;">PEDIDOS Y CONFIRMACIÓN</td></tr>
+        <tr><td><code>mercadolibre_order_confirmation</code></td><td><span class="status-val">manual</span></td><td>Cuándo confirmar el sale order: manual / paid / all</td></tr>
+        <tr><td><code>mercadolibre_order_confirmation_invoice</code></td><td><span class="status-val">paid+entregado</span></td><td>Cuándo generar factura: cuando está pagado y entregado</td></tr>
+        <tr><td><code>mercadolibre_order_confirmation_delivery</code></td><td><span class="status-val">manual</span></td><td>Cuándo confirmar el picking: manual</td></tr>
+        <tr><td><code>mercadolibre_order_total_config</code></td><td><span class="status-val">paid_amount</span></td><td>Usar el monto efectivamente pagado (no el precio de lista)</td></tr>
+
+        <tr><td colspan="3" style="background:#f5f6fa;font-weight:700;font-size:12px;color:#636e72;padding:8px 14px;">STOCK</td></tr>
+        <tr><td><code>mercadolibre_stock_warehouse</code></td><td><span class="status-val">Azcuenaga</span></td><td>Depósito desde donde calcular el stock para ML</td></tr>
+        <tr><td><code>mercadolibre_stock_location_to_post</code></td><td><span class="status-val">WH1 (ID=4)</span></td><td>Ubicación base. Conviene cambiarlo a WH1/Stock (ID=5)</td></tr>
+        <tr><td><code>mercadolibre_stock_virtual_available</code></td><td><span class="status-val">qty_reserved</span></td><td>Envía stock disponible menos reservas (correcto)</td></tr>
+
+        <tr><td colspan="3" style="background:#f5f6fa;font-weight:700;font-size:12px;color:#636e72;padding:8px 14px;">ENVÍOS Y PREGUNTAS</td></tr>
+        <tr><td><code>mercadolibre_cron_get_questions</code></td><td><span class="status-on">ON</span></td><td>Importa preguntas de clientes</td></tr>
+        <tr><td><code>mercadolibre_cron_get_orders_shipment</code></td><td><span class="status-on">ON</span></td><td>Importa datos de tracking/envío</td></tr>
+        <tr><td><code>mercadolibre_shipment_print_guide</code></td><td><span class="status-off">OFF</span></td><td>Imprimir guía de envío PDF desde Odoo</td></tr>
+        <tr><td><code>mercadolibre_including_shipping_cost</code></td><td><span class="status-val">always</span></td><td>Siempre incluir costo de envío en el pedido</td></tr>
+
+        <tr><td colspan="3" style="background:#f5f6fa;font-weight:700;font-size:12px;color:#636e72;padding:8px 14px;">CONTABILIDAD</td></tr>
+        <tr><td><code>mercadolibre_invoice_journal_id</code></td><td><span class="status-val">Ventas Electrónicas</span></td><td>Diario para facturas de ML</td></tr>
+        <tr><td><code>mercadolibre_process_payments_journal</code></td><td><span class="status-val">MercadoPago</span></td><td>Diario para registrar los pagos de ML</td></tr>
+        <tr><td><code>mercadolibre_process_payments_res_partner</code></td><td><span class="status-val">MercadoLibre SRL</span></td><td>Partner proveedor para las comisiones y pagos de ML</td></tr>
+        <tr><td><code>mercadolibre_order_add_fea</code></td><td><span class="status-off">OFF</span></td><td>Registrar comisión de ML como gasto automáticamente</td></tr>
+        <tr><td><code>mercadolibre_tax_included</code></td><td><span class="status-val">auto</span></td><td>Detecta automáticamente si el precio incluye IVA</td></tr>
+      </tbody>
+    </table>
+
+  </div>
+</div>
+
+
+<!-- QUÉ ACTIVAR -->
+<div class="section" id="activar">
+  <div class="section-header green">
+    <span class="section-icon">🚀</span>
+    <div class="section-title">
+      <h2>Qué activar y en qué orden</h2>
+      <p>Guía de activación paso a paso para usar el módulo al máximo</p>
+    </div>
+  </div>
+  <div class="section-body">
+
+    <div class="step">
+      <div class="step-num n-green">1</div>
+      <div class="step-content">
+        <h3>Primero: activar importación de pedidos</h3>
+        <p>Es lo más importante y lo que más valor te da. Sin esto estás gestionando las ventas de ML por separado.</p>
+        <div class="hl">
+          En <strong>Configuración → Keleb srl</strong>:<br>
+          • <code>import_sales</code> = ✅ ON<br>
+          • <code>mercadolibre_cron_get_orders</code> = ✅ ON<br>
+          • <code>mercadolibre_order_confirmation</code> = <code>paid</code> (se confirma solo cuando está pagado)<br>
+          • <code>import_sales_action</code> = <code>sale</code> (crea pedido confirmado, no solo presupuesto)
+        </div>
+        <div class="tip" style="margin-top:12px;">
+          Antes de encenderlo, importá manualmente los últimos 30 días para tener el historial.
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num n-green">2</div>
+      <div class="step-content">
+        <h3>Segundo: activar sync de stock hacia ML</h3>
+        <p>Para que el stock que cargaste en Odoo se refleje en tus publicaciones de ML y no te queden ventas sin stock.</p>
+        <div class="hl">
+          • <code>publish_stock</code> = ✅ ON<br>
+          • <code>mercadolibre_cron_post_update_stock</code> = ✅ ON<br>
+          • <code>mercadolibre_stock_location_to_post</code> = cambiar a <code>WH1/Stock</code> (ID=5)<br>
+          • <code>mercadolibre_stock_virtual_available</code> = mantener en <code>qty_reserved</code> ✅
+        </div>
+        <div class="warn" style="margin-top:12px;">
+          Asegurate de que el stock esté bien cargado en Odoo antes de activar esto. Si hay productos en 0 en Odoo pero activos en ML, van a quedar en 0 en ML.
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num n-green">3</div>
+      <div class="step-content">
+        <h3>Tercero: activar sync de precios (opcional pero recomendado)</h3>
+        <p>Si manejás precios desde la lista "MercadoLibre (ARS)" en Odoo, podés automatizar que cualquier cambio en esa lista se refleje en ML.</p>
+        <div class="hl">
+          • <code>publish_price_list</code> = ✅ ON<br>
+          • <code>mercadolibre_cron_post_update_price</code> = ✅ ON<br>
+          • Verificar que la lista "MercadoLibre (ARS)" tenga los precios correctos primero
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num n-green">4</div>
+      <div class="step-content">
+        <h3>Cuarto: activar guía de envío PDF (si usás Mercado Envíos)</h3>
+        <div class="hl">
+          • <code>mercadolibre_shipment_print_guide</code> = ✅ ON<br>
+          • <code>mercadolibre_shipment_print_guide_mode</code> = <code>pdf</code> ✅ (ya está)
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num n-green">5</div>
+      <div class="step-content">
+        <h3>Quinto: activar contabilización de comisiones ML (avanzado)</h3>
+        <p>Para que la comisión de ML quede registrada como gasto en contabilidad automáticamente.</p>
+        <div class="hl">
+          • <code>mercadolibre_order_add_fea</code> = ✅ ON<br>
+          • Configurar la cuenta contable para la comisión (consultar con contador)
+        </div>
+      </div>
+    </div>
+
+    <hr class="sep">
+
+    <div class="danger">
+      <strong>No activar:</strong> <code>import_stock</code> (traer stock de ML a Odoo). Odoo es el maestro del stock — si lo traés desde ML vas a pisar el stock que cargaste manualmente. El flujo correcto es al revés: Odoo → ML.
+    </div>
+
+    <div class="info" style="margin-top:16px;">
+      <strong>Orden de activación sugerido:</strong> pedidos → stock → precios → envío → comisiones. Cada uno agrega valor y podés ir de a uno validando que funciona bien antes del siguiente.
+    </div>
+
+  </div>
+</div>
+
+</main>
+</body>
+</html>
