@@ -28,6 +28,13 @@
   .warn { background: #fff3e0; border-left: 4px solid #f39c12; padding: 12px 16px; border-radius: 0 8px 8px 0; margin-top: 16px; font-size: 13px; color: #7d5a00; line-height: 1.5; }
   .flow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
   .flow-box { background: #2d3436; color: white; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; }
+
+  /* Barra de navegación sticky */
+  .back-nav { position: sticky; top: 0; z-index: 200; background: rgba(255,255,255,0.96); backdrop-filter: blur(6px); border-bottom: 1px solid #e8eaf0; padding: 10px 40px; display: flex; align-items: center; }
+  .back-nav a { font-size: 13px; font-weight: 600; color: #636e72; text-decoration: none; display: flex; align-items: center; gap: 6px; transition: color 0.15s; }
+  .back-nav a:hover { color: #2d3436; }
+  .back-nav .sep { margin: 0 10px; color: #dfe6e9; }
+  .back-nav .current { font-size: 13px; font-weight: 600; color: #2d3436; }
   .flow-box.green { background: #00b894; }
   .flow-box.gray { background: #b2bec3; color: #2d3436; }
   .flow-arrow { font-size: 18px; color: #b2bec3; }
@@ -42,6 +49,12 @@
 </style>
 </head>
 <body>
+
+<nav class="back-nav">
+  <a href="index.html">← Manuales</a>
+  <span class="sep">/</span>
+  <span class="current">Guía del Encargado</span>
+</nav>
 
 <header>
   <h1>Guía del Encargado de Depósito <span class="badge">Odoo</span></h1>

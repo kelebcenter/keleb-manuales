@@ -73,9 +73,22 @@
     .fork { grid-template-columns: 1fr; }
     .indice-items { grid-template-columns: 1fr; }
   }
+
+  /* Barra de navegación sticky */
+  .back-nav { position: sticky; top: 0; z-index: 200; background: rgba(255,255,255,0.96); backdrop-filter: blur(6px); border-bottom: 1px solid #e8eaf0; padding: 10px 40px; display: flex; align-items: center; }
+  .back-nav a { font-size: 13px; font-weight: 600; color: #636e72; text-decoration: none; display: flex; align-items: center; gap: 6px; transition: color 0.15s; }
+  .back-nav a:hover { color: #1a1a2e; }
+  .back-nav .sep { margin: 0 10px; color: #dfe6e9; }
+  .back-nav .current { font-size: 13px; font-weight: 600; color: #2d3436; }
 </style>
 </head>
 <body>
+
+<nav class="back-nav">
+  <a href="index.html">← Manuales</a>
+  <span class="sep">/</span>
+  <span class="current">Guía de Contabilidad</span>
+</nav>
 
 <header>
   <h1>Guía de Contabilidad <span class="badge">Odoo</span></h1>
